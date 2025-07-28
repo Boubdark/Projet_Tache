@@ -1,9 +1,5 @@
 const mongoose = require('mongoose');
 const tacheSchema = new mongoose.Schema({
-    date: {
-        type: Date,
-        required: true,
-    },
     description: {
         type: String,
         required: true,
