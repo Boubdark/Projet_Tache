@@ -1,14 +1,15 @@
 const router = require('express').Router();
-const { body, query, param } = require('express-validator');
+const {body, query, param} = require('express-validator');
 const validate = require('../middleware/validate');
-const { authRequired } = require('../middleware/auth');
+const {authRequired, requireRole} = require('../middleware/auth');
 const ctrl = require('../controllers/taskController');
 
 router.post(
     '/',
     authRequired,
+    requireRole('admin'),
     [
-        body('title').isLength({ min: 1 }),
+        body('title').isLength({min: 1}),
         body('priority').optional().isIn(['LOW', 'MEDIUM', 'HIGH', 'CRITICAL']),
         body('assignee').optional().isMongoId(),
         body('dueDate').optional().isISO8601(),
@@ -21,8 +22,8 @@ router.get(
     '/',
     authRequired,
     [
-        query('page').optional().toInt().isInt({ min: 1 }),
-        query('limit').optional().toInt().isInt({ min: 1, max: 100 }),
+        query('page').optional().toInt().isInt({min: 1}),
+        query('limit').optional().toInt().isInt({min: 1, max: 100}),
         query('status').optional().isString(),
         query('priority').optional().isString(),
         query('assignee').optional().isMongoId(),
@@ -50,6 +51,6 @@ router.patch(
     ctrl.update
 );
 
-router.delete('/:id', authRequired, [param('id').isMongoId()], validate, ctrl.remove);
+router.delete('/:id', authRequired, requireRole('admin'), [param('id').isMongoId()], validate, ctrl.remove);
 
 module.exports = router;
