@@ -1,17 +1,9 @@
-const express = require('express');
-const connectDB = require("./config/connectDB");
-const dotenv = require('dotenv').config({path: "./config/.env"})
-const tacheRoute = require("./routes/tacheRoute");
-const app = express();
-const port = process.env.PORT || 3000;
+require('dotenv').config();
+const connect = require('./config/db');
+const app = require("./app");
 
-connectDB();
-app.use(express.json())
-app.use("/api" , tacheRoute)
-app.get("/", (req, res) => {
-    res.send('Hello World!');
-    console.log("process.env.NODE_ENV");
-})
-app.listen(port, () => {
-    console.log(`Server listening on port ${port}`);
-})
+(async () => {
+    await connect();
+    const port = process.env.PORT || 4000;
+    app.listen(port, () => console.log(`🚀 API running on http://localhost:${port}`));
+})();
