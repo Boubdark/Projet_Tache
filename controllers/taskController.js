@@ -8,7 +8,7 @@ exports.create = async (req, res) => {
             title,
             description,
             priority,
-            assignee: assignee || null,
+            assignee: assignee,
             dueDate: dueDate || null,
             createdBy: req.user.id,
         });
